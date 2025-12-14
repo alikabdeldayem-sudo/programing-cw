@@ -25,3 +25,27 @@ def encode_message(image_path, message):
         print("Error: Message is too large for the image.")
         return
 
+index = 0
+for i in range(54, len(image_bytes)):
+        if index < len(binary_message):
+            image_bytes[i] = (image_bytes[i] & 0xFE) | int(binary_message[index])
+            index += 1
+
+output_path = "encoded_image.bmp"
+with open(output_path, 'wb') as out:
+    out.write(image_bytes)
+
+    print("Message encrypted and saved as:", output_path)
+
+
+def decode_message(image_path, correct_password):
+    #Extract a message from an image
+    attempts = 3
+
+    while attempts > 0:
+        entered = input("Enter password to decrypt: ")
+
+        if entered == correct_password:
+            with open(image_path, 'rb') as img:
+                image_bytes = bytearray(img.read())
+
