@@ -38,7 +38,7 @@ def encode_message(image_path, message):
 
 
 def decode_message(image_path, correct_password):
-    #Extract a message from an image
+    #Extract a message from an image (3 attempts allowed for password)
     attempts = 3
 
     while attempts > 0:
@@ -47,9 +47,12 @@ def decode_message(image_path, correct_password):
         if entered == correct_password:
             with open(image_path, 'rb') as img:
                 image_bytes = bytearray(img.read())
-                binary_data = ""
+
+
+            binary_data = ""
             for i in range(54, len(image_bytes)):
                 binary_data += str(image_bytes[i] & 1)
+
 
             end_index = binary_data.find('00000000')
             if end_index != -1:
@@ -60,7 +63,7 @@ def decode_message(image_path, correct_password):
             return
         else:
             attempts -= 1
-            print(f"Incorrect password. Attempts left: {attempts}")
+            print(f"Wrong password. Attempts left: {attempts}")
 
     print("Access denied.")
 
@@ -104,7 +107,7 @@ if choice == "1":
 
 elif choice == "2":
     image_path = input("Enter path to encoded BMP image: ")
-    password = input("Enter password: ")
+    password = input("Enter password to decrypt: ")
     decode_message(image_path, password)
 
 else:
