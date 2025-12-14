@@ -1,12 +1,12 @@
  
 
 def to_binary(text):
-#Convert text into binary (8 bits per character)
+#Convert text to binary
     return ''.join(format(ord(c), '08b') for c in text)
 
 
 def from_binary(binary_data):
-#Convert binary data back into text
+#Convert binary back to text
     message = ""
     for i in range(0, len(binary_data), 8):
         byte = binary_data[i:i + 8]
@@ -15,15 +15,13 @@ def from_binary(binary_data):
 
 
 def encode_message(image_path, message):
-#Hide a message inside a BMP image
+#Hide a message inside an image
     with open(image_path, 'rb') as img:
         image_bytes = bytearray(img.read())
 
-# Convert message to binary and add end marker
     binary_message = to_binary(message) + '00000000'
 
-# Check capacity
-    max_bits = (len(image_bytes) - 54)
-    if len(binary_message) > max_bits:
-        print("Error: Message is too long for this image.")
+    if len(binary_message) > (len(image_bytes) - 54):
+        print("Error: Message is too large for the image.")
         return
+
