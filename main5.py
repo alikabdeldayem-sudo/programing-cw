@@ -14,3 +14,16 @@ def from_binary(binary_data):
     return message
 
 
+def encode_message(image_path, message):
+#Hide a message inside a BMP image
+    with open(image_path, 'rb') as img:
+        image_bytes = bytearray(img.read())
+
+# Convert message to binary and add end marker
+    binary_message = to_binary(message) + '00000000'
+
+# Check capacity
+    max_bits = (len(image_bytes) - 54)
+    if len(binary_message) > max_bits:
+        print("Error: Message is too long for this image.")
+        return
